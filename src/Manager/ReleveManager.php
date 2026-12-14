@@ -23,4 +23,20 @@ class ReleveManager
 
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function ajouter(array $releve): void
+    {
+        $sql = 'INSERT INTO releve (date_releve, temperature, ph, nitrites, nitrates, id_bac)
+            VALUES (:date_releve, :temperature, :ph, :nitrites, :nitrates, :id_bac)';
+
+        $requete = $this->pdo->prepare($sql);
+        $requete->execute([
+            'date_releve' => $releve['date_releve'],
+            'temperature' => $releve['temperature'],
+            'ph'          => $releve['ph'],
+            'nitrites'    => $releve['nitrites'],
+            'nitrates'    => $releve['nitrates'],
+            'id_bac'      => $releve['id_bac'],
+        ]);
+    }
 }

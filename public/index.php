@@ -1,5 +1,8 @@
 <?php
 
+date_default_timezone_set('Europe/Paris');
+
+
 require __DIR__ . '/../configuration/database.php';
 require __DIR__ . '/../src/Controller/Controller.php';
 require __DIR__ . '/../src/Controller/BacController.php';
@@ -18,6 +21,9 @@ if ($chemin === '/') {
 } elseif ($chemin === '/releves' && $_SERVER['REQUEST_METHOD'] === 'GET') {
     $controller = new ReleveController();
     $controller->liste();
+} elseif ($chemin === '/releves' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $controller = new ReleveController();
+    $controller->ajouter();
 } else {
     http_response_code(404);
     echo 'Page introuvable';
