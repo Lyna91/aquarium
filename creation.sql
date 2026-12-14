@@ -10,7 +10,8 @@ CREATE TABLE bac (
 CREATE TABLE espece (
     id_espece INT AUTO_INCREMENT PRIMARY KEY,
     nom_commun VARCHAR(100) NOT NULL,
-    nom_scientifique VARCHAR(150) NOT NULL UNIQUE
+    nom_scientifique VARCHAR(150) NOT NULL UNIQUE,
+    photo VARCHAR (255) NULL
 );
 
 CREATE TABLE heberge (
@@ -45,17 +46,17 @@ INSERT INTO bac (nom, volume_litres, date_mise_en_eau) VALUES
 ('Bac amazonien', 1000, '2026-02-01'),
 ('Bac bureau', 140, '2026-06-21');
 
-INSERT INTO espece (nom_commun, nom_scientifique) VALUES
-('Pléco zèbre L046', 'Hypancistrus zebra'),
-('Corydoras Sterbai', 'Corydoras sterbai'),
-('Néon vert', 'Paracheirodon simulans'),
-('Crevette Amano', 'Caridina multidentata'),
-('Corydoras Julii', 'Corydoras julii'),
-('Barbus cerise', 'Puntius titteya'),
-('Oeil bleu néon rouge', 'Pseudomugil luminatus'),
-('Crevette blue dream', 'Neocaridina davidi'),
-('Pléco L236', 'Hypancistrus sp. l236'),
-('Loche papillon', 'Sewellia lineolata');
+INSERT INTO espece (nom_commun, nom_scientifique, photo) VALUES
+('Pléco zèbre L046', 'Hypancistrus zebra', 'images/especes/pleco-zebre-l046.jpg'),
+('Corydoras Sterbai', 'Corydoras sterbai', 'images/especes/corydoras-sterbai.jpg'),
+('Néon vert', 'Paracheirodon simulans', 'images/especes/neon-vert.jpg'),
+('Crevette Amano', 'Caridina multidentata', 'images/especes/crevette-amano.jpg'),
+('Corydoras Julii', 'Corydoras julii', 'images/especes/corydoras-julii.jpg'),
+('Barbus cerise', 'Puntius titteya', 'images/especes/barbus-cerise.jpg'),
+('Oeil bleu néon rouge', 'Pseudomugil luminatus', 'images/especes/oeil-bleu-neon-rouge.jpg'),
+('Crevette blue dream', 'Neocaridina davidi', 'images/especes/crevette-blue-dream.jpg'),
+('Pléco L236', 'Hypancistrus sp. l236', 'images/especes/pleco-l236.jpg'),
+('Loche papillon', 'Sewellia lineolata', 'images/especes/loche-papillon.jpg');
 
 INSERT INTO heberge (id_bac, id_espece, nombre_individus) VALUES
 (1, 1, 2),
@@ -71,8 +72,8 @@ INSERT INTO heberge (id_bac, id_espece, nombre_individus) VALUES
 (1, 10, 15);
 
 INSERT INTO photo (chemin, texte_alternatif, id_bac) VALUES
-('images/bac-amazonien.jpg', 'Vue de face du bac amazonien de 1000 litres', 1),
-('images/bac-bureau.jpg', 'Vue de face du bac bureau de 140 litres', 2);
+('images/bacs/bac-amazonien.jpg', 'Vue de face du bac amazonien de 1000 litres', 1),
+('images/bacs/bac-bureau.jpg', 'Vue de face du bac bureau de 140 litres', 2);
 
 INSERT INTO releve (date_releve, temperature, ph, nitrites, nitrates, id_bac) VALUES
 ('2026-10-05 18:30:00', 27.1, 6.8, 0.00, 10.0, 1),

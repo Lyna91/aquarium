@@ -51,7 +51,7 @@ class BacManager
 
     public function trouverPopulation(int $id): array
     {
-        $sql = 'SELECT espece.nom_commun, espece.nom_scientifique, heberge.nombre_individus
+        $sql = 'SELECT espece.nom_commun, espece.nom_scientifique, heberge.nombre_individus, espece.photo
             FROM heberge
             INNER JOIN espece ON espece.id_espece = heberge.id_espece
             WHERE heberge.id_bac = :id
