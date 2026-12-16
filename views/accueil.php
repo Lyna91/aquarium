@@ -1,3 +1,5 @@
+<?php /** @var array $bacs */ ?>
+
 <h1 class="mb-4">Mes bacs</h1>
 
 <div class="row g-4">
